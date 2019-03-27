@@ -79,7 +79,15 @@ let options  = {
                 colSize: 10,
                 editable: true,
                 required: true,
-                dataType: "text"
+                dataType: "text",
+                valueVerification: (val) => {
+                    let error = val === "whatever" ? true : false;
+                    let message = val === "whatever" ? "Value is not valid" : "";
+                    return {
+                        error: error,
+                        message: message,
+                    }
+                }
             },
             {
                 id: "name",
@@ -94,7 +102,15 @@ let options  = {
                 colSize: 3,
                 editable: true,
                 required: false,
-                dataType: "number"
+                dataType: "number",
+                valueVerification: (val) => {
+                    let error = val > 100 ? true : false;
+                    let message = val > 100 ? "Value is too big" : "";
+                    return {
+                        error: error,
+                        message: message,
+                    }
+                }
             },
             {
                 id: "adult",
