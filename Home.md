@@ -241,6 +241,7 @@ Columns is an array of object construct with these keys :
 | dateFormat | string | yes (only if datatype = date) | Format of the date. |
 | values | array | yes (only if inputType = select) | Possible values displayed in the select. |
 | required | boolean | no | If the field can't be empty. |
+| valueVerification | function | no | If you want to verify value on save. You need to provide a function which take a parameter (the new value) and return and object in this format {error: boolan, message: string} |
 
 #### 1.2.3 Additional icons props
 Additional icons is an array of object construct with these keys :
