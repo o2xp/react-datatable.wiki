@@ -179,7 +179,6 @@ let options  = {
             {
                 tooltip: 'Coffee',
                 icon: <CoffeeIcon/>,
-                position: 1,
                 onClick: () => alert('Coffee Time!')
             }
         ],
@@ -187,7 +186,6 @@ let options  = {
             {
                 tooltip: 'Selected Rows',
                 icon: <CallSplitIcon />,
-                position: 5,
                 onClick: (rows) => console.log(rows)
             }
         ]  
@@ -250,7 +248,6 @@ Additional icons is an array of object construct with these keys :
 |:---|:---:|:---:|:---|
 | tooltip | string | no | Description of the button. The text will be displayed on hovering the icon |
 | icon | Component | yes | Use @material-ui/icons to provide an icon to display. |
-| position | number | no | Positioning of the icon in the icon range. |
 | onClick | function | yes | A function that doesn't take parameter. |
 
 #### 1.2.4 Additional selection icons props
@@ -260,7 +257,6 @@ Additional selection icons is an array of object construct with these keys :
 |:---|:---:|:---:|:---|
 | tooltip | string | no | Description of the button. The text will be displayed on hovering the icon |
 | icon | Component | yes | Use @material-ui/icons to provide an icon to display. |
-| position | number | no | Positioning of the icon in the icon range. |
 | onClick | function | yes | A function that takes a parameter (the selected rows). |
 
 ## 2. Features
@@ -270,15 +266,11 @@ This is the list of the "user" features. If you want to see the development proc
 In order to develop something generic and reusable the datatable needs to handle infinite amount of rows without lag on the interface. To respond to that problem, implement a virtualization library: [react-infinite](https://github.com/seatgeek/react-infinite). Virtualization is process where only what is visible to the user is insert in the html dom. On scrolling, the library is going to inject new elements.
 
 ### 2.2 Row selection
-Users can select a row by clicking on a checkbox positioned at the left. Users can click on a checkbox on the column level and it will select either all the rows of the page or all the rows of the datatable. The selecting parameter is an option provided by the developer using the component :
+Users can select a row by clicking on a checkbox positioned at the left. Users can click on a checkbox on the column level and it will select either all the rows of the datatable. The selecting parameter is an option provided by the developer using the component :
 
 ```js
 features: {
-    selection: {
-        rowsSelectable: true,
-        selectPageRows: true,
-        selectAllRows: false,
-    },
+    canSelectRow: true
     ...
 }
 ```
